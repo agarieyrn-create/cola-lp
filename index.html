@@ -77,13 +77,17 @@ h2{font-family:"Noto Serif JP",serif;font-size:clamp(28px,4.2vw,48px);line-heigh
 .macro p{color:#fff;font-family:"Noto Serif JP",serif;font-size:clamp(20px,3vw,34px);font-weight:700;text-shadow:0 1px 12px rgba(0,0,0,.45)}
 
 /* シーン */
-.scene .grid{display:grid;grid-template-columns:6fr 5fr;gap:72px;align-items:center}
-.scene img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.scene ul{list-style:none;margin-top:36px}
-.scene li{padding:18px 0;border-top:1px solid #ddd}
-.scene li:last-child{border-bottom:1px solid #ddd}
-.scene li b{display:block;font-size:17px}
-.scene li span{color:var(--mute);font-size:14px}
+.scene{background:var(--soft)}
+.scene-heading{display:grid;grid-template-columns:1fr .82fr;gap:72px;align-items:end}
+.scene-heading h2 em{font-style:normal;color:var(--red)}
+.scene-intro{max-width:34em;color:var(--mute);font-size:16px;line-height:1.9}
+.scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:58px}
+.scene-card{background:#fff;overflow:hidden}
+.scene-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.scene-card-copy{padding:22px 22px 24px}
+.scene-kicker{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.scene-card h3{margin-top:5px;font-family:"Noto Serif JP",serif;font-size:24px;line-height:1.4}
+.scene-card-text{margin-top:9px;color:var(--mute);font-size:16px;line-height:1.8}
 
 /* 飲み方 */
 .guide{background:#111;color:#fff}
@@ -106,9 +110,12 @@ footer .back a{text-decoration:underline;text-underline-offset:3px}
   :root{--gutter:20px}
   section{padding:80px 0}
   header nav{display:none}
-  .fizz .grid,.scene .grid,.close .grid{grid-template-columns:1fr;gap:40px}
+  .fizz .grid,.close .grid{grid-template-columns:1fr;gap:40px}
   .fizz img{aspect-ratio:4/3}
-  .scene .grid>div:first-child{order:2}
+  .scene-heading{grid-template-columns:1fr;gap:18px}
+  .scene-grid{grid-template-columns:1fr;gap:16px;margin-top:36px}
+  .scene-card-copy{padding:18px 20px 22px}
+  .scene-card h3{font-size:22px}
   .taste .row{grid-template-columns:1fr;gap:6px}
   .hero{flex-direction:column;align-items:stretch;min-height:0;padding-top:112px}
   .hero::after{display:none}
@@ -184,17 +191,40 @@ footer .back a{text-decoration:underline;text-underline-offset:3px}
   </section>
 
   <section class="scene" id="scene">
-    <div class="wrap grid">
-      <div>
-        <p class="label">03　シーン</p>
-        <h2>どんな場面にも、<br>合う一杯。</h2>
-        <ul>
-          <li><b>揚げ物や肉料理のとき</b><span>強い炭酸が口の中の脂をさっぱり流します。</span></li>
-          <li><b>外で過ごす夏の日</b><span>氷をたっぷり入れて、汗が引くまでゆっくり。</span></li>
-          <li><b>仕事の合間</b><span>数口で気分が切り替わります。</span></li>
-        </ul>
+    <div class="wrap">
+      <div class="scene-heading">
+        <div>
+          <p class="label">03　シーン</p>
+          <h2>誰と飲むかで、<br><em>ひと口目も変わる。</em></h2>
+        </div>
+        <p class="scene-intro">仲間との乾杯、試合のあとのひと息、家族で囲む食卓。コーラを楽しむ日常の3つの場面を並べました。</p>
       </div>
-      <img width="2304" height="1536" src="images/summer.webp" alt="夏の屋外、木のテーブルに置かれたコーラ" loading="lazy" decoding="async">
+      <div class="scene-grid">
+        <article class="scene-card">
+          <img width="1200" height="900" src="images/party.webp" alt="ホームパーティで、友人たちがコーラを飲みながら乾杯する様子" loading="lazy" decoding="async">
+          <div class="scene-card-copy">
+            <p class="scene-kicker">WITH FRIENDS</p>
+            <h3>友人と乾杯する夜</h3>
+            <p class="scene-card-text">会話が弾む夜に、冷えたグラスで乾杯。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <img width="1200" height="900" src="images/sports.webp" alt="バスケットボールのあと、コートサイドでコーラを飲む選手" loading="lazy" decoding="async">
+          <div class="scene-card-copy">
+            <p class="scene-kicker">AFTER THE GAME</p>
+            <h3>試合の合間にひと息</h3>
+            <p class="scene-card-text">プレーを終えた仲間と、コートサイドでひと休み。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <img width="1200" height="900" src="images/family.webp" alt="家族の夕食で、父親と子どもが氷入りのコーラを飲む様子" loading="lazy" decoding="async">
+          <div class="scene-card-copy">
+            <p class="scene-kicker">AT HOME</p>
+            <h3>家族で囲む食卓</h3>
+            <p class="scene-card-text">いつもの食事の時間に、みんなでコーラを。</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
